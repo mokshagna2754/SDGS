@@ -4,7 +4,7 @@
    as FAQPage JSON-LD, so schema always matches visible text.
    ========================================================= */
 import SDGS from "./data.js";
-
+import { SYLLABUS, SYLLABUS_INFO, findDoc, groupOf, semText, subjectsForDept, subjectsForProgramme, viewPath } from "./syllabus.js";
 const BRAND = "S.D.G.S College Hindupur";
 export const abs = (path = "/") => SDGS.siteUrl.replace(/\/$/, "") + path;
 const LOGO = abs("/assets/logo.png");
@@ -49,95 +49,103 @@ export const FAQ_ADMISSIONS = [
   {
     q: "Where can I find the academic calendar, syllabus and examination details?",
     a: "The academic calendar, year-wise syllabus copies and semester examination details are published on the Academics page of the S.D.G.S College website, with updates on the notification bar."
+  },
+  {
+    q: "Which syllabus does S.D.G.S College Hindupur follow for degree courses?",
+    a: "UG courses follow the APSCHE model syllabus under the Curriculum Framework with effect from AY 2025-26, as adopted by Sri Krishnadevaraya University. Each major has 4 courses in Year 1 (Semesters I and II), 6 in Year 2 (Semesters III and IV) and Course 11 plus elective Courses 12 and 13 in Year 3 (Semester V)."
+  },
+  {
+    q: "Where can I download the B.Sc, B.A, BCA and BBA syllabus PDFs?",
+    a: "Free year-wise syllabus PDFs are on the Academics page (Syllabus section) and on each department page: B.Sc Mathematics, Botany, Zoology and Computer Science; B.A Economics and Political Science; BCA; BBA; and General English, Telugu and Hindi."
   }
 ];
 
 const ROUTES = {
   "/": {
-    title: "S.D.G.S College Hindupur | NAAC B+ Intermediate & Degree College since 1965",
-    description: "Saradamba Dasa Govindiah Setty (S.D.G.S) College, Hindupur: NAAC B+, UGC recognised, SKU affiliated. Intermediate (MPC, BiPC, CEC, MEC, HEC) and UG programmes B.Sc, B.Com, B.A, BCA, BBA.",
+    title: "S.D.G.S College Hindupur | NAAC B+ Degree & Junior College Since 1965",
+    description: "NAAC B+ degree and junior college in Hindupur, Andhra Pradesh, since 1965. Affiliated to SKU. B.Sc, B.Com, B.A, BCA, BBA (Honours) and Intermediate MPC, BiPC, CEC, MEC, HEC.",
     crumb: null
   },
   "/about": {
-    title: "About S.D.G.S College Hindupur | Founder, Vision, History & Principal",
+    title: "About S.D.G.S College Hindupur | 60 Years of Education Since 1965",
     description: "Discover the 60-year legacy of Saradamba Dasa Govindiah Setty College, Hindupur: our founder, vision and mission, history since 1965, management and principal's message.",
     crumb: "About SDGS"
   },
   "/about/our-story": {
-    title: "Our Story | Founder, History, Management & Principal | S.D.G.S College Hindupur",
+    title: "History of S.D.G.S College Hindupur | Founder, Management & Principal",
     description: "The full story of S.D.G.S Degree College, Hindupur since 1965: why students choose SDGS, vision and mission, founder Sri Dasa N. Govindaiah Setty, history, management and Principal Dr. B. Polaiah.",
     crumb: "Our Story",
     parent: { name: "About SDGS", path: "/about" }
   },
   "/departments": {
-    title: "Departments | S.D.G.S College Hindupur",
-    description: "Explore the departments of S.D.G.S College Hindupur: Botany, Zoology, Mathematics, Computer Science, Commerce, Computer Applications, Business Administration, Economics and Political Science.",
+    title: "Science, Commerce & Arts Departments | S.D.G.S College Hindupur",
+    description: "Nine departments at S.D.G.S College Hindupur: Botany, Zoology, Mathematics, Computer Science, Commerce, BCA, BBA, Economics and Political Science, each with year-wise syllabus.",
     crumb: "Departments"
   },
   "/academics": {
-    title: "Admissions, Courses & Examinations | S.D.G.S College Hindupur",
-    description: "Intermediate and UG programmes at S.D.G.S College Hindupur with admission eligibility, documents required, academic calendar and examination details.",
+    title: "Courses, Admissions, Syllabus & Exams | S.D.G.S College Hindupur",
+    description: "UG and Intermediate courses at S.D.G.S College Hindupur: eligibility, documents, academic calendar, exams and year-wise syllabus PDFs for B.Sc, B.A, BCA and BBA (APSCHE 2025-26).",
     crumb: "Academics"
   },
   "/students": {
-    title: "Students Corner | NCC, NSS, Sports & Culturals | S.D.G.S College Hindupur",
-    description: "Student life at S.D.G.S College Hindupur. Open a page for NCC, NSS, sports or cultural activities that build character, leadership and service.",
+    title: "Student Life: NCC, NSS, Sports & Placements | S.D.G.S College Hindupur",
+    description: "Student life at S.D.G.S College Hindupur: NCC, NSS, sports, culturals, achievements, placements and career guidance, scholarships and internships.",
     crumb: "Students Corner"
   },
   "/students/ncc": {
-    title: "NCC | National Cadet Corps | S.D.G.S College Hindupur",
+    title: "NCC Unit at S.D.G.S College Hindupur | National Cadet Corps",
     description: "The NCC unit at S.D.G.S College Hindupur trains cadets in drill, leadership, camps and national service, guided by the Care Taker Officer.",
     crumb: "NCC",
     parent: { name: "Students Corner", path: "/students" }
   },
   "/students/nss": {
-    title: "NSS | National Service Scheme | S.D.G.S College Hindupur",
+    title: "NSS Unit at S.D.G.S College Hindupur | National Service Scheme",
     description: "NSS at S.D.G.S College Hindupur: community service, health drives, blood donation, tree plantation and special camps in nearby villages.",
     crumb: "NSS",
     parent: { name: "Students Corner", path: "/students" }
   },
   "/students/sports": {
-    title: "Sports | S.D.G.S College Hindupur",
+    title: "Sports: Kabaddi, Cricket & Athletics | S.D.G.S College Hindupur",
     description: "Sports at S.D.G.S College Hindupur: athletics, kabaddi, kho-kho, volleyball, cricket, the annual sports meet and inter-collegiate tournaments.",
     crumb: "Sports",
     parent: { name: "Students Corner", path: "/students" }
   },
   "/students/culturals": {
-    title: "Culturals | S.D.G.S College Hindupur",
+    title: "Cultural Activities at S.D.G.S College Hindupur | Fests, Music & Drama",
     description: "Cultural activities at S.D.G.S College Hindupur: annual day, cultural fest, music, dance, drama and literary competitions.",
     crumb: "Culturals",
     parent: { name: "Students Corner", path: "/students" }
   },
   "/students/achievements": {
-    title: "Student Achievements | S.D.G.S College Hindupur",
+    title: "Student Achievements & Awards | S.D.G.S College Hindupur",
     description: "Achievements of S.D.G.S College Hindupur students: university ranks, sports championships, NCC and NSS honours and cultural prizes.",
     crumb: "Achievements",
     parent: { name: "Students Corner", path: "/students" }
   },
   "/students/placements": {
-    title: "Placements & Career Guidance | S.D.G.S College Hindupur",
+    title: "Campus Placements & Career Guidance | S.D.G.S College Hindupur",
     description: "Placements and career guidance at S.D.G.S College Hindupur: campus drives, skill and interview training and counselling for higher studies.",
     crumb: "Placements & Career",
     parent: { name: "Students Corner", path: "/students" }
   },
   "/students/scholarships": {
-    title: "Scholarships & Internships | S.D.G.S College Hindupur",
+    title: "Scholarships & Internships for Students | S.D.G.S College Hindupur",
     description: "Scholarship and internship support at S.D.G.S College Hindupur, with links to PM Internship, AICTE Internship, IIC and SWAYAM Plus.",
     crumb: "Scholarships",
     parent: { name: "Students Corner", path: "/students" }
   },
   "/infrastructure": {
-    title: "Campus & Infrastructure | S.D.G.S College Hindupur",
+    title: "Campus, Library, Labs & E-Classrooms | S.D.G.S College Hindupur",
     description: "Library, laboratories, e-classrooms, video conference hall, seminar hall, auditorium, sports, solar power, rain water harvesting, mineral water and the Dr. B. R. Ambedkar Study Centre at S.D.G.S College Hindupur.",
     crumb: "Infrastructure"
   },
   "/alumni": {
-    title: "Alumni Network | S.D.G.S College Hindupur",
+    title: "Alumni Association & Network | S.D.G.S College Hindupur",
     description: "Six decades of S.D.G.S graduates. Register with the S.D.G.S College Hindupur alumni network, reconnect with your batch and mentor current students.",
     crumb: "Alumni"
   },
   "/gallery": {
-    title: "Photo Gallery | S.D.G.S College Hindupur",
+    title: "Photo Gallery: Campus, Events & Sports | S.D.G.S College Hindupur",
     description: "Photos of campus life, events, laboratories, sports, NCC and NSS activities at S.D.G.S College Hindupur.",
     crumb: "Gallery"
   },
@@ -147,36 +155,80 @@ const ROUTES = {
     crumb: "NAAC"
   },
   "/contact": {
-    title: "Contact S.D.G.S College Hindupur | Address, Phone & Email",
+    title: "Contact & Location | S.D.G.S College Hindupur, Andhra Pradesh",
     description: "Contact S.D.G.S College, Hindupur, Andhra Pradesh. Call +91 63017 76991, email sdgsdegreecollege1965@gmail.com or send an admission enquiry.",
     crumb: "Contact Us"
   }
 };
 
+// Most descriptive title that still fits in search results (~70 characters).
+const fit = (...titles) => titles.find((t) => t.length <= 70) || titles[titles.length - 1];
+
+function deptTitle(d) {
+  const p = d.programme.split(" · ")[0];
+  const what = subjectsForDept(d.id).length ? "Syllabus & Faculty" : "Faculty & Courses";
+  return fit(`${p} in Hindupur | ${what} | S.D.G.S College`, `${p} ${what} | S.D.G.S College Hindupur`, `${p} ${what.split(" ")[0]} | S.D.G.S College Hindupur`, `${p} | S.D.G.S College Hindupur`);
+}
+
 export function deptMeta(d) {
   return {
-    title: `Department of ${d.name} | ${d.programme} | S.D.G.S College Hindupur`,
-    description: `Department of ${d.name} at S.D.G.S College Hindupur: ${d.programme}. Vision and mission, faculty, photos and academic calendar. ${d.about}`.slice(0, 300),
+    title: deptTitle(d),
+    description: `Study ${d.programme} at S.D.G.S College Hindupur. ${d.about}${subjectsForDept(d.id).length ? ` Download the year-wise ${d.name} syllabus PDFs (APSCHE 2025-26).` : ""} Faculty, photos and academic calendar.`.slice(0, 300),
     crumb: d.name
   };
 }
 
 const allProgrammes = () => SDGS.programmes.ug.map((p) => ({ p, ug: true })).concat(SDGS.programmes.intermediate.map((p) => ({ p, ug: false })));
 
+export function sylMeta({ s, d }) {
+  const g = groupOf(s);
+  const courses = d.sems.flatMap((x) => x.courses.map(([, t]) => t));
+  return {
+    title: fit(`${s.subject} Syllabus ${d.label} (${semText(d).replace("Semesters", "Sem").replace("Semester", "Sem")}) | S.D.G.S College Hindupur`, `${s.subject} Syllabus ${d.label} | S.D.G.S College Hindupur`, `${s.subject} Syllabus ${d.label} | S.D.G.S Hindupur`),
+    description: `${g.label} ${s.subject} syllabus, ${d.label} (${semText(d)}): ${courses.join(", ")}. APSCHE framework, w.e.f. AY ${SYLLABUS_INFO.effective}. Read online or download the PDF.`.slice(0, 300),
+    crumb: d.label,
+    parent: { name: s.subject + " syllabus", path: "/academics#syllabus" }
+  };
+}
+
 export function progMeta({ p, ug }) {
   const name = ug ? p.name : "Intermediate " + p.code;
   return {
-    title: `${name} | ${ug ? p.subs.join(", ") : p.name} | S.D.G.S College Hindupur`,
-    description: `${name} at S.D.G.S College Hindupur: ${ug ? p.subs.join(", ") : p.name}. ${p.note} Eligibility, duration and admission enquiry.`.slice(0, 300),
+    title: fit(...[`: ${subjectsForProgramme(p.id).length ? "Eligibility & Syllabus" : "Subjects & Eligibility"} | S.D.G.S College`, ].map((x) => name + " in Hindupur" + x), name + " Course in Hindupur | S.D.G.S College"),
+    description: `${name} (${ug ? p.subs.join(", ") : p.name}) at S.D.G.S College Hindupur. ${p.note} Eligibility, duration${subjectsForProgramme(p.id).length ? ", year-wise syllabus PDFs" : ""} and admission enquiry.`.slice(0, 300),
     crumb: p.code,
     parent: { name: "Academics", path: "/academics" }
+  };
+}
+
+/* ---------- syllabus structured data ---------- */
+const courseTitles = (d) => d.sems.flatMap((x) => x.courses.map(([c, t]) => `Semester ${x.n}, Course ${c}: ${t}`));
+export const syllabusDocs = () => SYLLABUS.flatMap((s) => s.docs.map((d) => ({ s, d })));
+function subjectCourseLd(s) {
+  const g = groupOf(s);
+  return {
+    "@type": "Course",
+    "@id": abs("/academics#syllabus-" + s.id),
+    name: s.group === "lang" ? `${s.subject} (all UG programmes)` : `${g.label} ${s.subject}`,
+    description: `${s.subject} syllabus at S.D.G.S College Hindupur, ${SYLLABUS_INFO.framework}, w.e.f. ${SYLLABUS_INFO.effective}.`,
+    educationalLevel: "Undergraduate",
+    inLanguage: s.lang || "en",
+    provider: { "@id": abs("/#organization") },
+    syllabusSections: s.docs.map((d) => ({
+      "@type": "Syllabus",
+      name: `${s.subject} syllabus, ${d.label} (Semester ${d.sems.map((x) => x.n).join(", ")})`,
+      url: abs(d.file),
+      encodingFormat: "application/pdf",
+      description: courseTitles(d).join("; ")
+    }))
   };
 }
 
 export function allRoutes() {
   return Object.keys(ROUTES)
     .concat(SDGS.departments.map((d) => "/departments/" + d.id))
-    .concat(allProgrammes().map(({ p }) => "/academics/" + p.id));
+    .concat(allProgrammes().map(({ p }) => "/academics/" + p.id))
+    .concat(syllabusDocs().map(({ d }) => viewPath(d)));
 }
 
 const ORG = {
@@ -226,6 +278,11 @@ export function getSeo(pathname) {
     prog = allProgrammes().find(({ p }) => "/academics/" + p.id === path);
     if (prog) meta = progMeta(prog);
   }
+  let syl = null;
+  if (!meta && path.startsWith("/syllabus/")) {
+    syl = findDoc(path.split("/")[2]);
+    if (syl) meta = sylMeta(syl);
+  }
   if (!meta) {
     return { title: "Page not found | " + BRAND, description: ROUTES["/"].description, canonical: abs("/"), noindex: true, jsonLd: null };
   }
@@ -252,11 +309,32 @@ export function getSeo(pathname) {
       itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Course", name: c.name, description: c.d, provider: { "@id": abs("/#organization") } } }))
     });
   }
+  if (path === "/academics") {
+    graph.push({ "@type": "ItemList", name: "Year-wise syllabus PDFs at S.D.G.S College Hindupur", itemListElement: SYLLABUS.map((s, i) => ({ "@type": "ListItem", position: i + 1, item: subjectCourseLd(s) })) });
+  }
   if (prog) {
-    graph.push({ "@type": "Course", name: prog.ug ? prog.p.name : "Intermediate " + prog.p.code, description: prog.p.note, provider: { "@id": abs("/#organization") } });
+    const parts = subjectsForProgramme(prog.p.id).map(subjectCourseLd);
+    graph.push({ "@type": "Course", name: prog.ug ? prog.p.name : "Intermediate " + prog.p.code, description: prog.p.note, provider: { "@id": abs("/#organization") }, ...(parts.length ? { hasPart: parts } : {}) });
+  }
+  if (syl) {
+    const { s: subj, d } = syl;
+    graph.push({
+      "@type": ["LearningResource", "Syllabus"],
+      "@id": canonical + "#syllabus",
+      name: `${subj.subject} syllabus, ${d.label} (${semText(d)})`,
+      url: canonical,
+      learningResourceType: "Syllabus",
+      educationalLevel: "Undergraduate",
+      inLanguage: subj.lang === "te" ? "te" : "en",
+      isPartOf: subjectCourseLd(subj),
+      provider: { "@id": abs("/#organization") },
+      encoding: { "@type": "MediaObject", contentUrl: abs(d.file), encodingFormat: "application/pdf" },
+      hasPart: d.sems.flatMap((x) => x.courses.map(([c, t]) => ({ "@type": "Course", name: `Course ${c}: ${t}`, courseCode: c, description: `Semester ${x.n}`, provider: { "@id": abs("/#organization") } })))
+    });
   }
   if (dept) {
-    graph.push({ "@type": "Course", name: dept.programme, description: dept.about, provider: { "@id": abs("/#organization") } });
+    const parts = subjectsForDept(dept.id).map(subjectCourseLd);
+    graph.push({ "@type": "Course", name: dept.programme, description: dept.about, provider: { "@id": abs("/#organization") }, ...(parts.length ? { hasPart: parts } : {}) });
   }
   return { ...meta, canonical, image: OG, jsonLd: { "@context": "https://schema.org", "@graph": graph } };
 }

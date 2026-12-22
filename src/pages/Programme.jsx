@@ -5,6 +5,8 @@ import { Img, PageHero, Pending, Split, useSite } from "../components/ui.jsx";
 import { ProgCard } from "./Academics.jsx";
 import { DeptCard } from "./Departments.jsx";
 import NotFound from "./NotFound.jsx";
+import { SyllabusDownloads } from "../components/Syllabus.jsx";
+import { subjectsForProgramme } from "../syllabus.js";
 
 const ELIGIBILITY = {
   intermediate: "Pass in SSC (Class 10) or equivalent, as per BIEAP norms.",
@@ -31,6 +33,7 @@ export default function Programme() {
   const level = ug ? "Undergraduate" : "Intermediate";
   const title = ug ? p.name : "Intermediate " + p.code;
   const depts = (p.depts || []).map((d) => SDGS.departments.find((x) => x.id === d)).filter(Boolean);
+  const syllabus = subjectsForProgramme(p.id);
   const others = (ug ? SDGS.programmes.ug : SDGS.programmes.intermediate).filter((x) => x.id !== p.id).slice(0, 3);
 
   return (
@@ -65,10 +68,22 @@ export default function Programme() {
           </div>
           <div>
             <div className="media img-reveal"><Img k={depts[0] ? depts[0].img : "students"} w={1100} alt={title + " at S.D.G.S College Hindupur"} /></div>
-            <div style={{ marginTop: 14 }} data-reveal><Pending>Syllabus, fees and seat details to be provided</Pending></div>
+            <div style={{ marginTop: 14 }} data-reveal><Pending>{syllabus.length ? "Fees and seat details to be provided" : "Syllabus, fees and seat details to be provided"}</Pending></div>
           </div>
         </div>
       </section>
+
+      {syllabus.length > 0 && (
+        <section className="section-sm" id="syllabus" aria-labelledby="psyl-h">
+          <div className="frame">
+            <div className="sec-head">
+              <div><span className="eyebrow" data-reveal>Syllabus</span><Split id="psyl-h">Download the <em>syllabus</em></Split></div>
+              <p className="lead" data-reveal>Year-wise syllabus PDFs as per the APSCHE curriculum framework.</p>
+            </div>
+            <SyllabusDownloads subjects={syllabus} />
+          </div>
+        </section>
+      )}
 
       {depts.length > 0 && (
         <section className="section-sm ivory">

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node prerender.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "syllabus": "node scripts/brand-syllabus.mjs && node scripts/build-planners.mjs",
+    "planners": "node scripts/build-planners.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",
@@ -17,6 +19,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
     "vite": "^5.4.11"
   }
 }

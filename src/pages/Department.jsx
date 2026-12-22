@@ -4,6 +4,8 @@ import Icon from "../components/Icon.jsx";
 import { Img, PageHero, Pending, Split, SubNav, useSite } from "../components/ui.jsx";
 import { DeptCard } from "./Departments.jsx";
 import NotFound from "./NotFound.jsx";
+import { SyllabusDownloads } from "../components/Syllabus.jsx";
+import { subjectsForDept } from "../syllabus.js";
 
 const CAL = [
   ["Commencement of classes", "Semester I / III / V", "To be announced"],
@@ -19,12 +21,13 @@ export default function Department() {
   const { openEnquiry } = useSite();
   const d = SDGS.departments.find((x) => x.id === id);
   if (!d) return <NotFound />;
+  const syllabus = subjectsForDept(d.id);
   const others = SDGS.departments.filter((x) => x.id !== d.id).slice(0, 3);
   return (
     <>
       <PageHero title={<>Department of <em>{d.name}</em></>} img={d.img} crumbs={[{ t: "Departments", to: "/departments" }, { t: d.name }]}
         lead={`The Department of ${d.name} at S.D.G.S College Hindupur offers ${d.programme}. ${d.about}`} />
-      <SubNav items={[["overview", "Overview"], ["vision", "Vision & Mission"], ["faculty", "Faculty"], ["photos", "Photos"], ["calendar", "Academic Calendar"]]} />
+      <SubNav items={[["overview", "Overview"], ["vision", "Vision & Mission"], ["faculty", "Faculty"], ["photos", "Photos"], ...(syllabus.length ? [["syllabus", "Syllabus"]] : []), ["calendar", "Academic Calendar"]]} />
 
       <section className="section" id="overview">
         <div className="frame split-2">
@@ -93,6 +96,18 @@ export default function Department() {
           </div>
         </div>
       </section>
+
+      {syllabus.length > 0 && (
+        <section className="section-sm ivory" id="syllabus" aria-labelledby="dsyl-h">
+          <div className="frame">
+            <div className="sec-head">
+              <div><span className="eyebrow" data-reveal>Syllabus</span><Split id="dsyl-h">Syllabus, <em>year wise.</em></Split></div>
+              <p className="lead" data-reveal>Download the {d.name} syllabus for each year, or see the full course list.</p>
+            </div>
+            <SyllabusDownloads subjects={syllabus} />
+          </div>
+        </section>
+      )}
 
       <section className="section" id="calendar">
         <div className="frame">

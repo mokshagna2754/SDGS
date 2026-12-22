@@ -11,6 +11,7 @@ function Chip({ label, href, onNavigate, onEnquire }) {
   if (href.startsWith("#enquire")) {
     return <button className="as-chip" onClick={() => onEnquire(href.split(":")[1])}>{label}<Icon name="arrowUR" /></button>;
   }
+  if (href.endsWith(".pdf")) return <a className="as-chip" href={href} target="_blank" rel="noopener">{label}<Icon name="download" /></a>;
   if (href.startsWith("/")) return <Link className="as-chip" to={href} onClick={onNavigate}>{label}<Icon name="arrowUR" /></Link>;
   const ext = href.startsWith("http");
   return <a className="as-chip" href={href} target={ext ? "_blank" : undefined} rel={ext ? "noopener" : undefined}>{label}<Icon name="arrowUR" /></a>;

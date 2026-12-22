@@ -3,6 +3,7 @@ import SDGS from "../data.js";
 import Icon from "../components/Icon.jsx";
 import { Faq, PageHero, Pending, Split, SubNav, useSite } from "../components/ui.jsx";
 import { FAQ_ADMISSIONS } from "../seo.js";
+import { SyllabusLibrary } from "../components/Syllabus.jsx";
 
 const DOCS = [
   "SSC (Class 10) marks memo",
@@ -144,24 +145,9 @@ export default function Academics() {
         <div className="frame">
           <div className="sec-head">
             <div><span className="eyebrow" data-reveal>Syllabus</span><Split id="syl-h">Syllabus copies, <em>year wise.</em></Split></div>
-            <div data-reveal><Pending>PDFs to be uploaded by the college</Pending></div>
+            <p className="lead" data-reveal>Pick your subject, preview every course semester by semester, then download the year's syllabus as a PDF.</p>
           </div>
-          <div className="syllabus" data-stagger="0.07">
-            {SDGS.syllabus.map((c) => (
-              <article className="card" key={c.course}>
-                <h3>{c.course}</h3>
-                <ul>
-                  {c.years.map((y) => (
-                    <li key={y.y}>
-                      <a className="doc" href={y.file || undefined} target={y.file ? "_blank" : undefined} rel="noopener" aria-disabled={!y.file || undefined}>
-                        <i><Icon name="file" /></i><div><b>{y.y} syllabus</b><span>{y.file ? "PDF" : "To be uploaded"}</span></div><span className="dl"><Icon name="download" /></span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
+          <div data-reveal="curtain"><SyllabusLibrary /></div>
         </div>
       </section>
 
