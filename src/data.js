@@ -120,17 +120,6 @@ export const SDGS = {
     ]
   },
 
-  // Syllabus copies shown under Academic Calendar, year wise for each course.
-  // Set "file" to the PDF path (e.g. "/docs/syllabus/bsc-honours-1.pdf") once the college shares it.
-  syllabus: [
-    { course: "Intermediate", years: [{ y: "I Year", file: "" }, { y: "II Year", file: "" }] },
-    { course: "B.Sc. (Honours)", years: [{ y: "I Year", file: "" }, { y: "II Year", file: "" }, { y: "III Year", file: "" }, { y: "IV Year", file: "" }] },
-    { course: "B.Com", years: [{ y: "I Year", file: "" }, { y: "II Year", file: "" }, { y: "III Year", file: "" }] },
-    { course: "B.A. (Honours)", years: [{ y: "I Year", file: "" }, { y: "II Year", file: "" }, { y: "III Year", file: "" }, { y: "IV Year", file: "" }] },
-    { course: "B.C.A. (Honours)", years: [{ y: "I Year", file: "" }, { y: "II Year", file: "" }, { y: "III Year", file: "" }, { y: "IV Year", file: "" }] },
-    { course: "B.B.A. (Honours)", years: [{ y: "I Year", file: "" }, { y: "II Year", file: "" }, { y: "III Year", file: "" }, { y: "IV Year", file: "" }] }
-  ],
-
   departments: [
     { id: "botany", name: "Botany", stream: "Science", img: "cells", programme: "B.Sc. (Honours) Botany",
       about: "Plant science from cell to ecosystem, with herbarium work, field studies and lab-based plant physiology." },

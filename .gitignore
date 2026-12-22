@@ -3,3 +3,6 @@ dist/
 dist-ssr/
 .claude/
 /output/image-source-backup.zip
+
+# Raw official syllabus PDFs (inputs for `npm run syllabus`; the branded outputs live in public/docs/syllabus)
+/sysllabus docs/

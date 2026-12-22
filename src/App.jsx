@@ -15,6 +15,7 @@ import GalleryPage from "./pages/GalleryPage.jsx";
 import Naac from "./pages/Naac.jsx";
 import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import SyllabusView from "./pages/SyllabusView.jsx";
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="gallery" element={<GalleryPage />} />
         <Route path="naac" element={<Naac />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="syllabus/:key" element={<SyllabusView />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

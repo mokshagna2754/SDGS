@@ -1,7 +1,8 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import App from "./App.jsx";
-import { allRoutes, headHtml } from "./seo.js";
+import { allRoutes, headHtml, syllabusDocs } from "./seo.js";
+import { preloadSyllabus, syllabusPayload } from "./lib/syllabusContent.js";
 import SDGS from "./data.js";
 
 export function render(url) {
@@ -10,7 +11,8 @@ export function render(url) {
       <App />
     </StaticRouter>
   );
-  return { html, head: headHtml(url) };
+  const syl = url.startsWith("/syllabus/") ? syllabusPayload(url.split("/")[2]) : "";
+  return { html, head: headHtml(url) + syl };
 }
 
-export { allRoutes, SDGS };
+export { allRoutes, syllabusDocs, preloadSyllabus, SDGS };

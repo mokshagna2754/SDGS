@@ -6,6 +6,7 @@
  that returns the same { text, links } shape.
  ========================================================= */
 import SDGS from "../data.js";
+import { SYLLABUS, subjectsForDept, subjectsForProgramme, viewPath } from "../syllabus.js";
 
 const C = SDGS.contact;
 const P = SDGS.programmes;
@@ -150,6 +151,23 @@ export const SUGGESTIONS = ["What courses do you offer?", "How do I apply?", "El
 
 export function answer(raw) {
   const q = raw.toLowerCase().replace(/\s+/g, " ").trim();
+
+  // "zoology syllabus", "bca syllabus", "telugu syllabus": answer with the year-wise PDFs.
+  if (/syllab|curricul/.test(q)) {
+    const lang = /english|telugu|hindi/.exec(q);
+    const dept = DEPT_WORDS.find(([, re]) => re.test(q));
+    const prog = PROGRAMME_WORDS.find(([, re]) => re.test(q));
+    const subjects = lang ? SYLLABUS.filter((s) => s.id === lang[0])
+      : dept ? subjectsForDept(dept[0]) : prog ? subjectsForProgramme(prog[0]) : [];
+    if (subjects.length) {
+      return {
+        text: `Here is the ${subjects.map((s) => s.subject).join(" / ")} syllabus (APSCHE framework, w.e.f. AY 2025-26). Tap a year to read it online, or download the PDF.`,
+        links: subjects.length === 1
+          ? [...subjects[0].docs.map((d) => [d.label + " syllabus", viewPath(d)]), ...subjects[0].docs.slice(0, 1).map((d) => [d.label + " PDF", d.file])]
+          : subjects.map((s) => [s.subject + " syllabus", `/academics?syllabus=${s.id}#syllabus`])
+      };
+    }
+  }
 
   // A specific programme or department wins over general topics.
   const prog = PROGRAMME_WORDS.find(([, re]) => re.test(q));
