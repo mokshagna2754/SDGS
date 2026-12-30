@@ -29,7 +29,7 @@ const PROGRAMME_WORDS = [
 const DEPT_WORDS = [
   ["botany", /botany|plant/], ["zoology", /zoology|animal/], ["mathematics", /\bmaths?\b|mathematics/],
   ["computer-science", /computer science|\bcs\b/], ["commerce", /commerce dep/], ["economics", /economics/],
-  ["political-science", /political|politics|civics/]
+  ["languages", /\blanguages?\b|telugu|hindi|english/]
 ];
 
 const allProgrammes = () => P.ug.map((p) => ({ ...p, ug: true })).concat(P.intermediate.map((p) => ({ ...p, ug: false })));
@@ -96,8 +96,8 @@ const TOPICS = [
   {
     id: "exams", words: [/exam|result|semester|hall ticket|syllabus|calendar|timetable|schedule/],
     reply: () => ({
-      text: "Intermediate exams follow the Board of Intermediate Education, A.P., and UG semester exams follow Sri Krishnadevaraya University. Semester details, results, the academic calendar and year-wise syllabus copies are on the Academics page as they are published.",
-      links: [["Examinations", "/academics#examinations"], ["Academic calendar", "/academics#calendar"], ["Syllabus", "/academics#syllabus"]]
+      text: "Intermediate exams follow the Board of Intermediate Education, A.P., and UG semester exams follow Sri Krishnadevaraya University. The degree syllabus follows the APSCHE framework. Semester details, results, the academic calendar and year-wise syllabus copies are on the Academics page as they are published.",
+      links: [["Examinations", "/academics#examinations"], ["Academic calendar", "/academics#calendar"], ["Syllabus", "/academics#syllabus"], ["APSCHE website", SDGS.apsche]]
     })
   },
   {
@@ -117,13 +117,13 @@ const TOPICS = [
   {
     id: "facilities", words: [/facilit|infrastructure|library|lab|classroom|seminar|auditorium|video conference|solar|water|ambedkar|campus/],
     reply: () => ({
-      text: "The campus has a central library, science and computer labs, e-classrooms, a video conference hall, a seminar hall, an auditorium and sports grounds, plus solar power, rain water harvesting, a mineral water facility and the Dr. B. R. Ambedkar Study Centre.",
-      links: [["Infrastructure", "/infrastructure"], ["Other facilities", "/infrastructure#other"], ["Gallery", "/gallery"]]
+      text: "The campus has a central library, science and computer labs, e-classrooms, a video conference hall, a seminar hall and an auditorium, plus a 25 KW solar power system, rainwater harvesting, a 20,000 litres per day RO drinking water plant and the Dr. B. R. Ambedkar Study Centre.",
+      links: [["Infrastructure", "/infrastructure"], ["Library", "/infrastructure#library"], ["Rainwater harvesting", "/infrastructure#rainwater"], ["Other facilities", "/infrastructure#other"], ["Gallery", "/gallery"]]
     })
   },
   {
     id: "accreditation", words: [/naac|accredit|grade|ugc|affiliat|university|aicte approv|recogni|sku\b/],
-    reply: () => ({ text: "S.D.G.S College is recognised by UGC, affiliated to Sri Krishnadevaraya University (Anantapur), accredited by NAAC with B+ grade and approved by AICTE.", links: [["NAAC & IQAC", "/naac"]] })
+    reply: () => ({ text: "S.D.G.S College is recognised by UGC, affiliated to Sri Krishnadevaraya University (Anantapur), accredited by NAAC with B+ grade (CGPA 2.52, second cycle, 2021) and approved by AICTE.", links: [["NAAC & IQAC", "/naac"]] })
   },
   {
     id: "about", words: [/history|founded|establish|founder|since|old|about|principal|management|who started/],
@@ -185,7 +185,7 @@ export function answer(raw) {
   const dept = DEPT_WORDS.find(([, re]) => re.test(q));
   if (dept && !/admission|fee|scholar/.test(q)) {
     const d = SDGS.departments.find((x) => x.id === dept[0]);
-    return { text: `The Department of ${d.name} offers ${d.programme}. ${d.about}`, links: [["Department of " + d.name, "/departments/" + d.id]] };
+    return { text: `The Department of ${d.name} ${d.allUg ? "teaches" : "offers"} ${d.programme}. ${d.about}`, links: [["Department of " + d.name, "/departments/" + d.id]] };
   }
 
   let best = null, bestScore = 0;

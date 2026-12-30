@@ -12,10 +12,11 @@ export const ACTIVITIES = [
     h: <>NCC: <em>Unity</em> and discipline.</>,
     img: "realNccParade",
     sub: <>Cadets trained for <em>service.</em></>,
-    lead: "The NCC unit at S.D.G.S College Hindupur trains cadets in drill, leadership, adventure and national service, guided by the college's Care Taker Officer (CTO).",
+    lead: "The NCC unit at S.D.G.S College Hindupur trains cadets in drill, leadership, adventure and national service, guided by the Associate NCC Officer, Lt. M. R. Phanindhra.",
     blurb: "Discipline, drill and leadership. The NCC unit shapes confident cadets ready to serve the nation.",
     points: ["Drill, parade and weapon training as per NCC syllabus", "Annual training camps and national integration camps", "B and C certificate examinations", "Republic Day and Independence Day parades"],
-    person: ["Care Taker Officer (CTO)", "NCC Unit, S.D.G.S College"],
+    person: ["Lt. M. R. Phanindhra", "Associate NCC Officer, S.D.G.S College"],
+    personPhoto: "nccOfficer",
     icon: "flag"
   },
   {
@@ -30,6 +31,7 @@ export const ACTIVITIES = [
     blurb: "Not me, but you. NSS volunteers lead community service, awareness drives and special camps.",
     points: ["Regular community service activities", "Seven-day special camps in adopted villages", "Blood donation, health and literacy drives", "Swachh Bharat and environmental campaigns"],
     person: ["NSS Programme Officer", "NSS Unit, S.D.G.S College"],
+    photo: ["nssOldAgeHome", "NSS volunteers serving at an old age home"],
     icon: "heart"
   },
   {
@@ -84,9 +86,17 @@ export const ACTIVITIES = [
     h: <>From campus to <em>career.</em></>,
     img: "graduation",
     sub: <>Ready for <em>work.</em></>,
-    lead: "The placement and career guidance cell at S.D.G.S College prepares students for jobs and higher studies through training, campus drives and career counselling.",
+    lead: "The Training and Placement Cell of S.D.G.S Degree College, Hindupur helps students prepare for their careers through training, career guidance and campus placement opportunities.",
     blurb: "Campus drives, skill training and career guidance for jobs and higher studies.",
     points: ["Campus recruitment drives and job melas", "Soft skills, aptitude and interview training", "Career counselling for higher studies", "Guidance for competitive examinations"],
+    details: [
+      ["target", "Our objectives", "", ["Prepare students for employment through career development programmes", "Improve communication, technical and professional skills", "Provide industry exposure through industry-institution interactions", "Guide students in choosing suitable careers", "Invite reputed companies for campus recruitment"]],
+      ["chart", "Training and career development", "Training programmes improve students' aptitude, communication, technical knowledge, personality and interview skills. Training follows students' interests and career choices, preparing them for opportunities in IT, core and other sectors."],
+      ["building", "Industry-institution interaction", "The college encourages interaction with industries and professionals, so students understand current trends, new technologies and workplace requirements and can connect academic knowledge with practical needs."],
+      ["briefcase", "Campus placements", "The cell invites companies and organisations to recruit eligible undergraduate and postgraduate students, and guides students through resume preparation, aptitude tests, group discussions and interviews."],
+      ["users", "Placement infrastructure", "", ["Auditorium for pre-placement talks and recruitment programmes", "Group discussion rooms", "Interview rooms", "Conference hall for meetings and presentations"]],
+      ["award", "Our commitment", "We strive to equip students with the knowledge, skills and confidence required to succeed in their careers. Learn. Develop. Prepare. Succeed."]
+    ],
     person: ["Placement Officer", "Placement & Career Guidance Cell"],
     icon: "briefcase"
   },

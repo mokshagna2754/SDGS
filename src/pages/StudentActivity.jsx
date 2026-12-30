@@ -34,16 +34,43 @@ export default function StudentActivity() {
               {a.points.map((p) => <li key={p}><Icon name="checkCircle" />{p}</li>)}
             </ul>
             <div className="doc" data-reveal style={{ maxWidth: 440 }}>
-              <i><Icon name={a.icon} /></i>
-              <div><b>{a.person[0]}</b><span>{a.person[1]} · name and photo to be added</span></div>
+              {a.personPhoto
+                ? <Img k={a.personPhoto} alt={a.person.join(", ")} style={{ width: 96, height: 116, objectFit: "cover", objectPosition: "50% 15%", flex: "none" }} />
+                : <i><Icon name={a.icon} /></i>}
+              <div><b>{a.person[0]}</b><span>{a.person[1]}{!a.personPhoto && " · name and photo to be added"}</span></div>
             </div>
           </div>
           <div>
             <div className="media img-reveal"><Img k={a.img} w={1100} alt={a.eyebrow + " at S.D.G.S College Hindupur"} /></div>
-            <div style={{ marginTop: 14 }} data-reveal><Pending>{a.group ? "Details to be provided by the college" : "Event photos to be provided"}</Pending></div>
+            {a.photo && (
+              <figure style={{ margin: "20px 0 0" }} data-reveal>
+                <Img k={a.photo[0]} w={1100} alt={a.photo[1]} style={{ width: "100%", display: "block" }} />
+                <figcaption className="muted" style={{ marginTop: 8, fontSize: ".9rem" }}>{a.photo[1]}</figcaption>
+              </figure>
+            )}
+            {!a.photo && !a.details && <div style={{ marginTop: 14 }} data-reveal><Pending>{a.group ? "Details to be provided by the college" : "Event photos to be provided"}</Pending></div>}
           </div>
         </div>
       </section>
+
+      {a.details && (
+        <section className="section-sm" id="details" aria-labelledby="details-h">
+          <div className="frame">
+            <div className="sec-head">
+              <div><span className="eyebrow" data-reveal>{a.nav}</span><Split id="details-h">Building skills, <em>creating opportunities.</em></Split></div>
+            </div>
+            <div className="cards-3" data-stagger="0.07">
+              {a.details.map(([ic, h, p, list]) => (
+                <article className="card" key={h}>
+                  <span className="ic"><Icon name={ic} /></span><h3>{h}</h3>
+                  {p && <p>{p}</p>}
+                  {list && <ul className="check-list">{list.map((x) => <li key={x}><Icon name="checkCircle" />{x}</li>)}</ul>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {a.links && (
         <section className="section-sm" id="links" aria-labelledby="links-h">

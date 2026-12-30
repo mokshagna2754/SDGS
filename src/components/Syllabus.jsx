@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import SDGS from "../data.js";
 import Icon from "./Icon.jsx";
 import { MotionRoot, Swap, group, pop, rise } from "./Motion.jsx";
 import {
@@ -202,6 +203,7 @@ export function SyllabusLibrary() {
         </div>
 
         <p className="syl-foot"><Icon name="clock" />{SYLLABUS_INFO.note} Always confirm with the department for the latest revision.</p>
+        <p className="syl-foot"><Icon name="landmark" /><span>Official curriculum framework: <a href={SDGS.apsche} target="_blank" rel="noopener">APSCHE, Andhra Pradesh State Council of Higher Education</a></span></p>
       </div>
     </MotionRoot>
   );

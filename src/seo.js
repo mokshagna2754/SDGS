@@ -21,15 +21,38 @@ export const FAQ_HOME = [
   },
   {
     q: "What is the NAAC grade of S.D.G.S College?",
-    a: "S.D.G.S College, Hindupur is accredited by the National Assessment and Accreditation Council (NAAC) with a B+ grade."
+    a: "S.D.G.S College, Hindupur is accredited by the National Assessment and Accreditation Council (NAAC) with a B+ grade and a CGPA of 2.52 in its second cycle, dated 28 September 2021."
   },
   {
     q: "Which courses are offered at S.D.G.S College, Hindupur?",
-    a: "Intermediate groups MPC, BiPC, MBiPC, CEC, MEC and HEC, and undergraduate programmes B.Sc. (Honours) in Botany, Zoology, Mathematics and Computer Science, B.Com (General and Computer Applications), B.A. (Honours) in Economics and Political Science, B.C.A. (Honours) and B.B.A. (Honours)."
+    a: "Intermediate groups MPC, BiPC, MBiPC, CEC, MEC and HEC, and undergraduate programmes B.Sc. (Honours) in Botany, Zoology, Mathematics and Computer Science, B.Com (Computer Applications), B.A. (Honours) in Economics, B.C.A. (Honours) and B.B.A. (Honours)."
   },
   {
     q: "How do I apply for admission at S.D.G.S College?",
     a: "Submit the admission enquiry form on this website, call the college on +91 63017 76991, or visit the campus in Hindupur with your marks memo and certificates. The admissions desk will guide you on eligibility, fees and seat availability."
+  }
+];
+
+export const FAQ_CAMPUS = [
+  {
+    q: "What are the library timings at S.D.G.S College, Hindupur?",
+    a: "The S.D.G.S College library is open from 8:30 AM to 6:00 PM for all students and faculty members. Students can borrow up to 3 books for 10 days, along with 2 journals and 2 CDs for 3 days."
+  },
+  {
+    q: "Does S.D.G.S College have rainwater harvesting?",
+    a: "Yes. Rainwater from rooftops and other suitable surfaces is collected and channelled through drainage systems for storage or groundwater recharge, which reduces water wastage and teaches students about water conservation."
+  },
+  {
+    q: "Does S.D.G.S College use solar power?",
+    a: "Yes. The college has a 25 KW grid-connected solar power system that generates about 100 units a day on average. Daily grid consumption fell from 140-160 units to 50-60 units after installation."
+  },
+  {
+    q: "Is purified drinking water available on campus?",
+    a: "Yes. A centralised Reverse Osmosis (RO) plant with a capacity of 20,000 litres per day supplies purified drinking water to students and staff across the campus."
+  },
+  {
+    q: "Which laboratories does S.D.G.S College have?",
+    a: "The college has physics, chemistry, botany, zoology and computer laboratories, where students get hands-on practice alongside theory."
   }
 ];
 
@@ -56,7 +79,7 @@ export const FAQ_ADMISSIONS = [
   },
   {
     q: "Where can I download the B.Sc, B.A, BCA and BBA syllabus PDFs?",
-    a: "Free year-wise syllabus PDFs are on the Academics page (Syllabus section) and on each department page: B.Sc Mathematics, Botany, Zoology and Computer Science; B.A Economics and Political Science; BCA; BBA; and General English, Telugu and Hindi."
+    a: "Free year-wise syllabus PDFs are on the Academics page (Syllabus section) and on each department page: B.Sc Mathematics, Botany, Zoology and Computer Science; B.A Economics; BCA; BBA; and General English, Telugu and Hindi."
   }
 ];
 
@@ -79,7 +102,7 @@ const ROUTES = {
   },
   "/departments": {
     title: "Science, Commerce & Arts Departments | S.D.G.S College Hindupur",
-    description: "Nine departments at S.D.G.S College Hindupur: Botany, Zoology, Mathematics, Computer Science, Commerce, BCA, BBA, Economics and Political Science, each with year-wise syllabus.",
+    description: "Nine departments at S.D.G.S College Hindupur: Botany, Zoology, Mathematics, Computer Science, Commerce, BCA, BBA, Economics and Languages (Telugu, Hindi, English), each with year-wise syllabus.",
     crumb: "Departments"
   },
   "/academics": {
@@ -94,7 +117,7 @@ const ROUTES = {
   },
   "/students/ncc": {
     title: "NCC Unit at S.D.G.S College Hindupur | National Cadet Corps",
-    description: "The NCC unit at S.D.G.S College Hindupur trains cadets in drill, leadership, camps and national service, guided by the Care Taker Officer.",
+    description: "The NCC unit at S.D.G.S College Hindupur trains cadets in drill, leadership, camps and national service, guided by the Associate NCC Officer, Lt. M. R. Phanindhra.",
     crumb: "NCC",
     parent: { name: "Students Corner", path: "/students" }
   },
@@ -124,7 +147,7 @@ const ROUTES = {
   },
   "/students/placements": {
     title: "Campus Placements & Career Guidance | S.D.G.S College Hindupur",
-    description: "Placements and career guidance at S.D.G.S College Hindupur: campus drives, skill and interview training and counselling for higher studies.",
+    description: "Placements and career guidance at S.D.G.S College Hindupur: Training and Placement Cell, campus drives, aptitude, communication and interview training, and career guidance.",
     crumb: "Placements & Career",
     parent: { name: "Students Corner", path: "/students" }
   },
@@ -136,12 +159,12 @@ const ROUTES = {
   },
   "/infrastructure": {
     title: "Campus, Library, Labs & E-Classrooms | S.D.G.S College Hindupur",
-    description: "Library, laboratories, e-classrooms, video conference hall, seminar hall, auditorium, sports, solar power, rain water harvesting, mineral water and the Dr. B. R. Ambedkar Study Centre at S.D.G.S College Hindupur.",
+    description: "S.D.G.S College Hindupur campus: library, laboratories, e-classroom, seminar hall, rainwater harvesting, 25 KW solar power, RO drinking water and Ambedkar Study Centre.",
     crumb: "Infrastructure"
   },
   "/alumni": {
     title: "Alumni Association & Network | S.D.G.S College Hindupur",
-    description: "Six decades of S.D.G.S graduates. Register with the S.D.G.S College Hindupur alumni network, reconnect with your batch and mentor current students.",
+    description: "Six decades of S.D.G.S graduates. Meet distinguished alumni of S.D.G.S College Hindupur, register with the alumni network, reconnect with your batch and mentor current students.",
     crumb: "Alumni"
   },
   "/gallery": {
@@ -151,7 +174,7 @@ const ROUTES = {
   },
   "/naac": {
     title: "NAAC B+ Accreditation, IQAC & SSR | S.D.G.S College Hindupur",
-    description: "S.D.G.S College Hindupur is accredited by NAAC with B+ grade. View IQAC details, the Self Study Report (SSR) and documentation for all 7 NAAC criteria.",
+    description: "S.D.G.S College Hindupur is accredited by NAAC with B+ grade (CGPA 2.52). Download the NAAC certificates and Self Study Report (SSR), and view IQAC and the 7 criteria.",
     crumb: "NAAC"
   },
   "/contact": {
@@ -165,6 +188,7 @@ const ROUTES = {
 const fit = (...titles) => titles.find((t) => t.length <= 70) || titles[titles.length - 1];
 
 function deptTitle(d) {
+  if (d.allUg) return "Telugu, Hindi & English Department | S.D.G.S College Hindupur";
   const p = d.programme.split(" · ")[0];
   const what = subjectsForDept(d.id).length ? "Syllabus & Faculty" : "Faculty & Courses";
   return fit(`${p} in Hindupur | ${what} | S.D.G.S College`, `${p} ${what} | S.D.G.S College Hindupur`, `${p} ${what.split(" ")[0]} | S.D.G.S College Hindupur`, `${p} | S.D.G.S College Hindupur`);
@@ -298,6 +322,7 @@ export function getSeo(pathname) {
     graph.push({ "@type": "BreadcrumbList", itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })) });
   }
   if (path === "/") graph.push(faqLd(FAQ_HOME));
+  if (path === "/infrastructure") graph.push(faqLd(FAQ_CAMPUS));
   if (path === "/academics") {
     graph.push(faqLd(FAQ_ADMISSIONS));
     const all = [

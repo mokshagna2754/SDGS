@@ -5,7 +5,7 @@ import { Img, PageHero, Pending, Split, SubNav, useSite } from "../components/ui
 import { DeptCard } from "./Departments.jsx";
 import NotFound from "./NotFound.jsx";
 import { SyllabusDownloads } from "../components/Syllabus.jsx";
-import { subjectsForDept } from "../syllabus.js";
+import { subjectById, subjectsForDept } from "../syllabus.js";
 
 const CAL = [
   ["Commencement of classes", "Semester I / III / V", "To be announced"],
@@ -26,8 +26,8 @@ export default function Department() {
   return (
     <>
       <PageHero title={<>Department of <em>{d.name}</em></>} img={d.img} crumbs={[{ t: "Departments", to: "/departments" }, { t: d.name }]}
-        lead={`The Department of ${d.name} at S.D.G.S College Hindupur offers ${d.programme}. ${d.about}`} />
-      <SubNav items={[["overview", "Overview"], ["vision", "Vision & Mission"], ["faculty", "Faculty"], ["photos", "Photos"], ...(syllabus.length ? [["syllabus", "Syllabus"]] : []), ["calendar", "Academic Calendar"]]} />
+        lead={`The Department of ${d.name} at S.D.G.S College Hindupur offers ${d.programme}${d.allUg ? " across all undergraduate programmes" : ""}. ${d.about}`} />
+      <SubNav items={[["overview", "Overview"], ...(d.sections || []).map((s) => [s.id, s.name]), ["vision", "Vision & Mission"], ["faculty", "Faculty"], ["photos", "Photos"], ...(syllabus.length && !d.sections ? [["syllabus", "Syllabus"]] : []), ["calendar", "Academic Calendar"]]} />
 
       <section className="section" id="overview">
         <div className="frame split-2">
@@ -36,19 +36,39 @@ export default function Department() {
             <Split style={{ margin: "14px 0 20px" }}>Learning that <em>goes deeper.</em></Split>
             <p className="lead" data-reveal>{d.about}</p>
             <ul className="check-list" data-stagger="0.08" style={{ margin: "24px 0 30px" }}>
-              <li><Icon name="checkCircle" />Programme: {d.programme}</li>
+              <li><Icon name="checkCircle" />{d.allUg ? "Languages" : "Programme"}: {d.programme}</li>
               <li><Icon name="checkCircle" />Affiliated to Sri Krishnadevaraya University</li>
               <li><Icon name="checkCircle" />Experienced faculty and student mentoring</li>
               <li><Icon name="checkCircle" />Seminars, projects and field exposure</li>
             </ul>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }} data-reveal>
-              <button className="btn btn-gold" onClick={() => openEnquiry(d.programme.split(" · ")[0])}>Enquire about this course<Icon name="arrow" /></button>
+              <button className="btn btn-gold" onClick={() => openEnquiry(d.allUg ? undefined : d.programme.split(" · ")[0])}>{d.allUg ? "Admission enquiry" : "Enquire about this course"}<Icon name="arrow" /></button>
               <Link className="btn btn-ghost" to="/academics#admissions">Eligibility</Link>
             </div>
           </div>
           <div className="media img-reveal"><Img k={d.img} w={1100} alt={"Department of " + d.name} /></div>
         </div>
       </section>
+
+      {(d.sections || []).map((s, i) => (
+        <section className={"section-sm" + (i % 2 ? "" : " ivory")} id={s.id} key={s.id} aria-labelledby={s.id + "-h"}>
+          <div className="frame">
+            <div className="sec-head">
+              <div>
+                <span className="eyebrow" data-reveal>Languages · {s.native || s.name}</span>
+                <Split id={s.id + "-h"}>{s.name} <em>section.</em></Split>
+              </div>
+              <p className="lead" data-reveal>{s.text}</p>
+            </div>
+            <div className="split-2 lang-row" style={{ alignItems: "start" }}>
+              <ul className="check-list" data-stagger="0.08">
+                {s.points.map((p) => <li key={p}><Icon name="checkCircle" />{p}</li>)}
+              </ul>
+              <SyllabusDownloads subjects={[subjectById(s.syllabus)]} />
+            </div>
+          </div>
+        </section>
+      ))}
 
       <section className="section-sm" id="vision">
         <div className="frame vm">
@@ -90,14 +110,14 @@ export default function Department() {
           <div className="sec-head"><div><span className="eyebrow" data-reveal>Photos</span><Split>Inside the <em>department.</em></Split></div>
             <p className="lead" data-reveal>Classrooms, laboratories and activities of the Department of {d.name}.</p></div>
           <div className="bento" style={{ gridAutoRows: 220 }} data-stagger="0.08">
-            {[d.img, "classroom", "students", "library3", "notebook"].map((k, i) => (
+            {[...(d.photos || []), d.img, "classroom", "students", "library3", "notebook"].slice(0, 5).map((k, i) => (
               <div className={"b" + (i === 0 ? " w2 h2" : "")} key={k + i}><Img k={k} w={900} alt="" /></div>
             ))}
           </div>
         </div>
       </section>
 
-      {syllabus.length > 0 && (
+      {syllabus.length > 0 && !d.sections && (
         <section className="section-sm ivory" id="syllabus" aria-labelledby="dsyl-h">
           <div className="frame">
             <div className="sec-head">

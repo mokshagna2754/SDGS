@@ -30,11 +30,14 @@ export const SDGS = {
 
   social: {
     facebook: "https://www.facebook.com/share/1DAtKqbtgx/",
-    instagram: "https://www.instagram.com/sdgs_campuslife?igsh=dnZvZHhmZ241am9u",
+    instagram: "https://www.instagram.com/sdgs__official",
     twitter: "https://x.com/SDGScampus",
     linkedin: "",  // to be shared by the college
     whatsapp: "https://wa.me/916301776991"
   },
+
+  // Official Andhra Pradesh State Council of Higher Education site (linked from the Syllabus section).
+  apsche: "https://apsche.ap.gov.in/",
 
   // Optional: URL that accepts a JSON POST of every enquiry (Google Apps Script,
   // Formspree, a CRM webhook...). Leave empty to route enquiries to WhatsApp only.
@@ -98,7 +101,19 @@ export const SDGS = {
     books: P("stock-books"),
     notebook: P("stock-notebook"),
     study: P("stock-study"),
-    zoology: "/assets/photos/refined/zoology.jpg"
+    zoology: "/assets/photos/refined/zoology.jpg",
+    principal: "/assets/photos/refined/principal-polaiah.jpg",
+    chemLabStudents: "/assets/photos/refined/chemistry-lab-students.jpg",
+    physicsLab: "/assets/photos/refined/physics-lab.jpg",
+    botanyLab: "/assets/photos/refined/botany-lab.jpg",
+    zoologyLab: "/assets/photos/refined/zoology-lab.jpg",
+    computerLabHall: "/assets/photos/refined/computer-lab-hall.jpg",
+    computerLabStudents: "/assets/photos/refined/computer-lab-students.jpg",
+    libraryBuilding: "/assets/photos/refined/library-building.jpg",
+    solarPanels: "/assets/photos/refined/solar-panels.jpg",
+    waterPlant: "/assets/photos/refined/ro-water-plant.jpg",
+    nssOldAgeHome: "/assets/photos/refined/nss-old-age-home.jpg",
+    nccOfficer: "/assets/photos/refined/ncc-officer-phanindhra.jpg"
   },
 
   programmes: {
@@ -113,32 +128,38 @@ export const SDGS = {
     // depts: department ids that teach the programme (linked from its page)
     ug: [
       { id: "bsc-honours", code: "B.Sc", name: "B.Sc. (Honours)", subs: ["Botany", "Zoology", "Mathematics", "Computer Science"], depts: ["botany", "zoology", "mathematics", "computer-science"], note: "Four-year honours degree with deep specialisation and lab-intensive learning." },
-      { id: "bcom", code: "B.Com", name: "B.Com", subs: ["General", "Computer Applications"], depts: ["commerce"], note: "Accounting, taxation and business with an optional computing edge." },
-      { id: "ba-honours", code: "B.A", name: "B.A. (Honours)", subs: ["Economics", "Political Science"], depts: ["economics", "political-science"], note: "Policy, society and economic thinking for public life and research." },
+      { id: "bcom", code: "B.Com", name: "B.Com", subs: ["Computer Applications"], depts: ["commerce"], note: "Accounting, taxation and business combined with computer applications." },
+      { id: "ba-honours", code: "B.A", name: "B.A. (Honours)", subs: ["Economics"], depts: ["economics"], note: "Economic thinking, policy and society for public life and research." },
       { id: "bca-honours", code: "BCA", name: "B.C.A. (Honours)", subs: ["Programming", "Data", "Web & Cloud"], depts: ["bca"], note: "Industry-ready computing: software, databases, networks and projects." },
       { id: "bba-honours", code: "BBA", name: "B.B.A. (Honours)", subs: ["Management", "Marketing", "Finance", "HR"], depts: ["bba"], note: "Four-year honours degree in management, marketing, finance and HR for entrepreneurs and future leaders." }
     ]
   },
 
   departments: [
-    { id: "botany", name: "Botany", stream: "Science", img: "cells", programme: "B.Sc. (Honours) Botany",
+    { id: "botany", name: "Botany", stream: "Science", img: "cells", photos: ["botanyLab"], programme: "B.Sc. (Honours) Botany",
       about: "Plant science from cell to ecosystem, with herbarium work, field studies and lab-based plant physiology." },
-    { id: "zoology", name: "Zoology", stream: "Science", img: "zoology", programme: "B.Sc. (Honours) Zoology",
+    { id: "zoology", name: "Zoology", stream: "Science", img: "zoology", photos: ["zoologyLab"], programme: "B.Sc. (Honours) Zoology",
       about: "Animal diversity, physiology, genetics and ecology taught through lab practice and field visits." },
     { id: "mathematics", name: "Mathematics", stream: "Science", img: "maths", programme: "B.Sc. (Honours) Mathematics",
       about: "Rigorous foundations in algebra, analysis and applied mathematics that power science, finance and technology." },
-    { id: "computer-science", name: "Computer Science", stream: "Science", img: "code", programme: "B.Sc. (Honours) Computer Science",
+    { id: "computer-science", name: "Computer Science", stream: "Science", img: "code", photos: ["computerLabHall", "computerLabStudents"], programme: "B.Sc. (Honours) Computer Science",
       about: "Programming, data structures, databases and emerging technologies, taught hands-on in modern computer labs." },
-    { id: "commerce", name: "Commerce", stream: "Commerce", img: "team", programme: "B.Com (General) · B.Com (Computer Applications)",
+    { id: "commerce", name: "Commerce", stream: "Commerce", img: "team", programme: "B.Com (Computer Applications)",
       about: "Accounting, taxation, banking and business law combined with digital tools for the modern economy." },
-    { id: "bca", name: "Computer Applications", stream: "Computing", img: "laptop", programme: "B.C.A. (Honours)",
+    { id: "bca", name: "Computer Applications", stream: "Computing", img: "laptop", photos: ["computerLabStudents", "computerLabHall"], programme: "B.C.A. (Honours)",
       about: "Software development, web technologies and project work that prepares students for the IT industry." },
     { id: "bba", name: "Business Administration", stream: "Management", img: "students", programme: "B.B.A. (Honours)",
       about: "Management, marketing, finance and human resources with case studies, presentations and industry exposure." },
     { id: "economics", name: "Economics", stream: "Arts", img: "books", programme: "B.A. (Honours) Economics",
       about: "Micro and macro economics, Indian economy and data-driven policy analysis." },
-    { id: "political-science", name: "Political Science", stream: "Arts", img: "hall", programme: "B.A. (Honours) Political Science",
-      about: "Constitution, governance, public administration and international relations for engaged citizens." }
+    // sections: each language gets its own section on the department page; syllabus is the subject id in syllabus.js
+    { id: "languages", name: "Languages", stream: "Languages", img: "lecture", programme: "Telugu, Hindi and English", allUg: true,
+      about: "Telugu, Hindi and English for undergraduate students, building reading, writing, communication and an appreciation of literature.",
+      sections: [
+        { id: "telugu", name: "Telugu", native: "తెలుగు", syllabus: "telugu", text: "The Telugu section introduces students to Telugu literature, from prose and poetry to creative writing, and keeps the regional language at the heart of college life.", points: ["Telugu prose, poetry and literature", "Creative writing in Telugu", "General Telugu in Semesters I to III"] },
+        { id: "hindi", name: "Hindi", native: "हिन्दी", syllabus: "hindi", text: "The Hindi section covers prose, short stories, poetry and the history of Hindi literature, with grammar and essay writing in every stage of the course.", points: ["Prose, short stories and poetry", "History of Hindi literature", "Grammar and essay writing"] },
+        { id: "english", name: "English", syllabus: "english", text: "The English section builds confident communication through the English Bridge courses: life skills, communicating and connecting, and preparing for a global future.", points: ["Spoken and written communication", "Life skills and confidence building", "Three English Bridge courses in Semesters I to III"] }
+      ] }
   ],
 
   gallery: [
@@ -154,6 +175,13 @@ export const SDGS = {
     { img: "realFootball", cap: "Football team", cat: "sports" },
     { img: "realYoga", cap: "Yoga Day", cat: "events" },
     { img: "realSeminarHall", cap: "Seminar hall", cat: "academics" },
+    { img: "libraryBuilding", cap: "Central library building", cat: "campus" },
+    { img: "physicsLab", cap: "Physics lab", cat: "labs" },
+    { img: "chemLabStudents", cap: "Students in the chemistry lab", cat: "labs" },
+    { img: "botanyLab", cap: "Botany lab", cat: "labs" },
+    { img: "zoologyLab", cap: "Zoology lab", cat: "labs" },
+    { img: "computerLabHall", cap: "Computer lab hall", cat: "labs" },
+    { img: "nssOldAgeHome", cap: "NSS volunteers at an old age home", cat: "events" },
     { img: "realCricket", cap: "Cricket nets", cat: "sports" },
     { img: "realCourt", cap: "Basketball court", cat: "sports" },
     { img: "realCollegeDay", cap: "College Day 2022", cat: "events" },

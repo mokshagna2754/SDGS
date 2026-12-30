@@ -16,7 +16,7 @@ export const NAV = [
   { t: "Departments", h: "/departments", mega: true, c: deptLinks.concat([["All Departments", "/departments"]]) },
   { t: "Academics", h: "/academics", c: [["Programmes Offered", "/academics#programmes"], ["Admissions", "/academics#admissions"], ["Examinations", "/academics#examinations"], ["Academic Calendar", "/academics#calendar"], ["Syllabus", "/academics#syllabus"]] },
   { t: "Students Corner", h: "/students", c: [["NCC", "/students/ncc"], ["NSS", "/students/nss"], ["Sports", "/students/sports"], ["Culturals", "/students/culturals"], ["Achievements", "/students/achievements"], ["Placements & Career", "/students/placements"], ["Scholarships", "/students/scholarships"]] },
-  { t: "Infrastructure", h: "/infrastructure", c: [["Library", "/infrastructure#library"], ["Labs", "/infrastructure#labs"], ["E-Classrooms", "/infrastructure#eclassrooms"], ["Video Conference Hall", "/infrastructure#videoconf"], ["Seminar Hall", "/infrastructure#seminar"], ["Auditorium", "/infrastructure#auditorium"], ["Sports", "/infrastructure#sports"], ["Other Facilities", "/infrastructure#other"]] },
+  { t: "Infrastructure", h: "/infrastructure", c: [["Library", "/infrastructure#library"], ["Labs", "/infrastructure#labs"], ["E-Classrooms", "/infrastructure#eclassrooms"], ["Video Conference Hall", "/infrastructure#videoconf"], ["Seminar Hall", "/infrastructure#seminar"], ["Auditorium", "/infrastructure#auditorium"], ["Rainwater Harvesting", "/infrastructure#rainwater"], ["Solar Power", "/infrastructure#solar"], ["Other Facilities", "/infrastructure#other"]] },
   { t: "Alumni", h: "/alumni" },
   { t: "Gallery", h: "/gallery" },
   { t: "NAAC", h: "/naac", c: [["IQAC", "/naac#iqac"], ["SSR Report", "/naac#ssr"], ["7 Criteria", "/naac#criteria"]] },

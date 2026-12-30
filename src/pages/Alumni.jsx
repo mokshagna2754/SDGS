@@ -1,5 +1,19 @@
+/* Names and designations as given in the college's alumni list. */
+const ALUMNI = [
+  ["Dr. C. N. Gopinath Reddy, IPS", "Additional Director General of Police, Govt. of A.P.", "gopinath-reddy"],
+  ["Sri K. Aravinda Rao, IPS", "IG Intelligence, Govt. of A.P.", "aravinda-rao"],
+  ["Sri J. A. Chowdary", "M.Tech., IIT Chennai · Managing Director, NVIDIA Graphics Pvt. Ltd.", "ja-chowdary"],
+  ["Sri P. Abdul Ghani", "Former MLA, Hindupur (2009)", "abdul-ghani"],
+  ["Sri C. C. Venkataramudu", "Former MLA, Hindupur (1999)", "venkataramudu"],
+  ["Sri Pamisetty Ranganayakulu", "Former MLA, Hindupur (2004)", "ranganayakulu"],
+  ["Sri Shaik Mohammed Iqbal", "MLC, Hindupur", "mohammed-iqbal"],
+  ["Smt. N. Jyothi Reddy", "Former MLA, Gauribidanur (1994)", "jyothi-reddy"],
+  ["Prof. (Dr.) N. S. Sreenivasulu", "Professor", "sreenivasulu"],
+  ["Dr. D. K. Sreenivasa Babu", "Defence scientist, Balasore, Odisha", "sreenivasa-babu"]
+];
+
 import Icon from "../components/Icon.jsx";
-import { Img, LeadForm, PageHero, Pending, Split } from "../components/ui.jsx";
+import { Img, LeadForm, PageHero, Split } from "../components/ui.jsx";
 
 export default function Alumni() {
   return (
@@ -44,13 +58,13 @@ export default function Alumni() {
         <div className="frame">
           <div className="sec-head">
             <div><span className="eyebrow" data-reveal>Distinguished alumni</span><Split>Faces of our <em>legacy.</em></Split></div>
-            <div data-reveal><Pending>Alumni profiles to be provided</Pending></div>
+            <p className="lead" data-reveal>Former students of S.D.G.S College who went on to serve in policing, public life, technology, academia and defence research.</p>
           </div>
-          <div className="people" data-stagger="0.07">
-            {["Batch of 19XX", "Batch of 19XX", "Batch of 20XX", "Batch of 20XX"].map((b, i) => (
-              <article className="person" key={i}>
-                <div className="ph"><span className="mono"><Icon name="cap" style={{ width: 38, height: 38 }} /></span></div>
-                <div className="meta"><b>Alumnus name</b><span>{b} · Designation</span></div>
+          <div className="people people-5" data-stagger="0.07">
+            {ALUMNI.map(([name, role, photo]) => (
+              <article className="person" key={name}>
+                <div className="ph"><Img k={"/assets/photos/refined/alumni-" + photo + ".jpg"} alt={name + ", alumnus of S.D.G.S College Hindupur"} /></div>
+                <div className="meta"><b>{name}</b><span>{role}</span></div>
               </article>
             ))}
           </div>

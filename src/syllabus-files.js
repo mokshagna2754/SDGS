@@ -120,30 +120,6 @@ export default {
       "kb": 175
     }
   },
-  "/docs/syllabus/political-science-year-1.pdf": {
-    "pages": 9,
-    "kb": 371,
-    "planner": {
-      "file": "/docs/syllabus/political-science-year-1-planner.html",
-      "kb": 165
-    }
-  },
-  "/docs/syllabus/political-science-year-2.pdf": {
-    "pages": 13,
-    "kb": 431,
-    "planner": {
-      "file": "/docs/syllabus/political-science-year-2-planner.html",
-      "kb": 175
-    }
-  },
-  "/docs/syllabus/political-science-year-3.pdf": {
-    "pages": 11,
-    "kb": 397,
-    "planner": {
-      "file": "/docs/syllabus/political-science-year-3-planner.html",
-      "kb": 169
-    }
-  },
   "/docs/syllabus/bca-year-1.pdf": {
     "pages": 32,
     "kb": 815,

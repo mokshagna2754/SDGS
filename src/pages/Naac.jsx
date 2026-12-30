@@ -34,6 +34,7 @@ export default function Naac() {
             <div className="kicker">Accreditation status</div>
             <h3 style={{ fontSize: "3.4rem" }}>Grade B+</h3>
             <p>National Assessment and Accreditation Council</p>
+            <p>CGPA 2.52 on a four point scale · Second cycle · Accredited on 28 September 2021, valid up to 27 September 2026</p>
           </div>
         </div>
       </section>
@@ -43,8 +44,8 @@ export default function Naac() {
           <div className="sec-head"><div><span className="eyebrow" data-reveal>Self Study Report</span><Split>SSR & <em>reports.</em></Split></div>
             <p className="lead" data-reveal>The Self Study Report, NAAC certificate, peer team report and annual quality reports of the college.</p></div>
           <div className="docs" data-stagger="0.06">
-            {[["Self Study Report (SSR)", "PDF · to be uploaded"], ["NAAC certificate", "PDF · to be uploaded"], ["NAAC peer team report", "PDF · to be uploaded"], ["AQAR reports", "PDF · to be uploaded"]].map(([b, s]) => (
-              <a className="doc" href="#ssr" key={b} aria-disabled="true"><i><Icon name="file" /></i><div><b>{b}</b><span>{s}</span></div><span className="dl"><Icon name="download" /></span></a>
+            {[["Self Study Report (SSR), 2nd cycle", "PDF · 93 pages · 2021", "/docs/naac/ssr-2021.pdf"], ["NAAC certificate, 2nd cycle", "PDF · B+ grade · CGPA 2.52 · 28 September 2021", "/docs/naac/naac-certificate-2021.pdf"], ["NAAC certificate, 1st cycle", "PDF · B grade · CGPA 2.58 · 28 March 2008", "/docs/naac/naac-certificate-2008.pdf"], ["NAAC peer team report", "PDF · to be uploaded"], ["AQAR reports", "PDF · to be uploaded"]].map(([b, s, file]) => (
+              <a className="doc" key={b} {...(file ? { href: file, target: "_blank", rel: "noopener" } : { href: "#ssr", "aria-disabled": "true" })}><i><Icon name="file" /></i><div><b>{b}</b><span>{s}</span></div><span className="dl"><Icon name="download" /></span></a>
             ))}
           </div>
         </div>

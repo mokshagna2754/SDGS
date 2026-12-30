@@ -20,7 +20,7 @@ Deploy the `dist/` folder to any static host (Netlify, Vercel, Cloudflare Pages,
 3. **Accreditation logos**: drop official files as `public/assets/accreditation/ugc.png`, `sku.png`, `naac.png`, `aicte.png`. They replace the drawn emblems automatically.
 4. **Enquiry leads**: by default, form submissions open WhatsApp with the details pre-filled to the college number. To also store every lead (Google Sheet, CRM), set `leadEndpoint` in `src/data.js` to a URL that accepts a JSON POST (e.g. a Google Apps Script web app).
 5. **Social links**: Twitter/X, LinkedIn and WhatsApp channel are empty in `src/data.js` and shown as "coming soon".
-6. **Pending content**: items marked with a dashed "to be provided" tag (founder, management, principal, faculty, calendars, NAAC documents, alumni profiles). Vision/mission text is draft wording for the college to confirm.
+6. **Pending content**: items marked with a dashed "to be provided" tag (Treasurer photo, faculty, calendars, IQAC and criterion-wise NAAC documents). Vision/mission text is draft wording for the college to confirm.
 
 ## Where things live
 
@@ -46,7 +46,7 @@ Deploy the `dist/` folder to any static host (Netlify, Vercel, Cloudflare Pages,
 
 ## SEO included
 
-- Prerendered HTML for all 19 routes, one H1 per page, breadcrumbs
+- Prerendered HTML for every route, one H1 per page, breadcrumbs
 - Unique title, meta description, canonical, Open Graph and Twitter tags per page
 - JSON-LD: `CollegeOrUniversity` (address, phone, founding date, accreditations, social profiles), `WebSite`, `WebPage`, `BreadcrumbList`, `FAQPage` (home, academics), `Course` / `ItemList`
 - FAQ answers are visible on the page and match the schema

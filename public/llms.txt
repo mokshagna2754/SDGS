@@ -5,7 +5,10 @@
 ## Key pages
 - [Home](/): overview, accreditation, courses, FAQ
 - [About](/about): founder, vision and mission, history since 1965, management, principal
-- [Academics](/academics): Intermediate groups (MPC, BiPC, MBiPC, CEC, MEC, HEC), UG programmes (B.Sc Honours, B.Com, B.A Honours, BCA Honours, BBA Honours), admissions, eligibility, documents, examinations, academic calendar and year-wise syllabus PDFs
-- [Departments](/departments): Botany, Zoology, Mathematics, Computer Science, Commerce, Computer Applications, Business Administration, Economics, Political Science
-- [NAAC](/naac): B+ accreditation, IQAC, SSR, seven criteria
+- [Academics](/academics): Intermediate groups (MPC, BiPC, MBiPC, CEC, MEC, HEC), UG programmes (B.Sc Honours, B.Com Computer Applications, B.A Honours Economics, BCA Honours, BBA Honours), admissions, eligibility, documents, examinations, academic calendar and year-wise syllabus PDFs
+- [Departments](/departments): Botany, Zoology, Mathematics, Computer Science, Commerce, Computer Applications, Business Administration, Economics, Languages (Telugu, Hindi and English sections)
+- [Infrastructure](/infrastructure): central library (8:30 AM to 6:00 PM), physics, chemistry, botany, zoology and computer labs, e-classroom, 4,000 sq. ft. conference hall, rainwater harvesting, 25 KW solar power system, 20,000 litres per day RO drinking water plant, Dr. B. R. Ambedkar Study Centre
+- [Placements](/students/placements): Training and Placement Cell, career development, campus recruitment
+- [Alumni](/alumni): distinguished alumni and alumni registration
+- [NAAC](/naac): B+ grade, CGPA 2.52 (second cycle, 28 September 2021); certificates and Self Study Report PDFs, IQAC, seven criteria
 - [Contact](/contact): +91 63017 76991, sdgsdegreecollege1965@gmail.com
