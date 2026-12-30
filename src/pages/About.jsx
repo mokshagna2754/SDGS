@@ -16,7 +16,7 @@ const MGMT = [
   ["Bysani Ram Prasad", "Secretary & Correspondent", "mgmt-ram-prasad"],
   ["Dasa V. Suresh", "Vice President", "mgmt-suresh"],
   ["Dasa Gangadhar", "Joint Secretary", "mgmt-gangadhar"],
-  ["K. S. Nanda Kishore", "Treasurer", "mgmt-nanda-kishore"]
+  ["Ramesh Babu", "Treasurer", null] // photo to be provided by the college
 ];
 
 const ReadMore = ({ to }) => (
@@ -102,7 +102,7 @@ export default function About() {
           <div className="people people-5" data-stagger="0.06">
             {MGMT.map(([name, role, photo]) => (
               <article className="person" key={name}>
-                <div className="ph"><Img k={"/assets/photos/refined/" + photo + ".webp"} alt={name + ", " + role} /></div>
+                <div className="ph">{photo ? <Img k={"/assets/photos/refined/" + photo + ".webp"} alt={name + ", " + role} /> : <span className="mono" aria-hidden="true">{name.split(" ").map((w) => w[0]).join("")}</span>}</div>
                 <div className="meta"><b>{name}</b><span>{role}</span></div>
               </article>
             ))}
@@ -113,7 +113,7 @@ export default function About() {
       <section className="section" id="principal" aria-labelledby="pr-h">
         <div className="frame quote-wrap">
           <div className="portrait" data-reveal="scale">
-            <img className="ph" src="/assets/logo-sm.png" alt="" />
+            <Img className="photo" k="principal" alt="Dr. B. Polaiah, Principal of S.D.G.S College Hindupur" />
             <div className="cap"><b>Dr. B. Polaiah</b>Principal, S.D.G.S College</div>
           </div>
           <div className="prose">

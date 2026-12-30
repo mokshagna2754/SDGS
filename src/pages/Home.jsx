@@ -17,7 +17,7 @@ const FACILITIES = [
   { cls: "gold", ic: "cpu", h: "E-classrooms", p: "Smart, projector-equipped classrooms.", to: "/infrastructure#eclassrooms" },
   { cls: "", img: "auditorium", ic: "mic", h: "Seminar hall", p: "Seminars, guest lectures and workshops.", to: "/infrastructure#seminar" },
   { cls: "plain", ic: "users", h: "Video conference hall", p: "Live sessions with experts anywhere.", to: "/infrastructure#videoconf" },
-  { cls: "w2", img: "sports", ic: "trophy", h: "Sports grounds", p: "Track, field and indoor games that build champions.", to: "/infrastructure#sports" },
+  { cls: "w2", img: "sports", ic: "trophy", h: "Sports grounds", p: "Track, field and indoor games that build champions.", to: "/students/sports" },
   { cls: "maroon", ic: "sun", h: "Other facilities", p: "Solar power, rain water harvesting, mineral water and the Dr. B. R. Ambedkar Study Centre.", to: "/infrastructure#other" },
   { cls: "", img: "crowd", ic: "mic", h: "Auditorium", p: "Fests, celebrations and convocations.", to: "/infrastructure#auditorium" }
 ];
@@ -210,8 +210,8 @@ export default function Home() {
       <section className="section" aria-labelledby="pr-h">
         <div className="frame quote-wrap">
           <div className="portrait" data-reveal="scale">
-            <img className="ph" src="/assets/logo-sm.png" alt="" />
-            <div className="cap"><b>The Principal</b>S.D.G.S College, Hindupur</div>
+            <Img className="photo" k="principal" alt="Dr. B. Polaiah, Principal of S.D.G.S College Hindupur" />
+            <div className="cap"><b>Dr. B. Polaiah</b>Principal, S.D.G.S College</div>
           </div>
           <div>
             <span className="eyebrow" data-reveal>From the principal's desk</span>

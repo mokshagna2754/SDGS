@@ -146,6 +146,7 @@ export default function Academics() {
           <div className="sec-head">
             <div><span className="eyebrow" data-reveal>Syllabus</span><Split id="syl-h">Syllabus copies, <em>year wise.</em></Split></div>
             <p className="lead" data-reveal>Pick your subject, preview every course semester by semester, then download the year's syllabus as a PDF.</p>
+            <a className="btn btn-ghost" href={SDGS.apsche} target="_blank" rel="noopener" data-reveal>APSCHE website<Icon name="arrowUR" /></a>
           </div>
           <div data-reveal="curtain"><SyllabusLibrary /></div>
         </div>

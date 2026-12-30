@@ -7,12 +7,13 @@ import { Img, LeadForm, Split, useSite } from "./ui.jsx";
 import { reduceMotion } from "../lib/effects.js";
 
 /* =========================================================
-   Hero slider: 6 slides, first is a 3-photo collage.
+   Hero slider: 7 slides, first two are full-width views of the college and the founder's statue.
    Circular clip-path wipes from the click origin, Ken Burns,
    masked headline rise, progress bars, swipe + keyboard.
    ========================================================= */
 const SLIDES = [
-  { label: "Legacy", collage: ["realCampus", "realGate", "realGardenMemorial"], pos: ["50% 60%", "50% 62%", "50% 45%"], eyebrow: "Since 1965 · Hindupur", title: <>Sixty years of <em>shaping</em> futures.</>, text: "Saradamba Dasa Govindiah Setty College: where heritage meets ambition, and every student is known by name." },
+  { label: "College", img: "realCampus", pos: "50% 60%", alt: "S.D.G.S College main building, Hindupur", eyebrow: "Since 1965 · Hindupur", title: <>Sixty years of <em>shaping</em> futures.</>, text: "Saradamba Dasa Govindiah Setty College: where heritage meets ambition, and every student is known by name." },
+  { label: "Founder", img: "realGardenMemorial", pos: "50% 38%", alt: "Statue of the founder in the S.D.G.S College campus garden", eyebrow: "Our founder · Sri Dasa N. Govindaiah Setty", title: <>A vision that still <em>guides</em> us.</>, text: "The founder's statue stands in the campus garden, a reminder of the generosity that began S.D.G.S College in 1965." },
   { label: "Academics", img: "realChemLab", pos: "60% 55%", eyebrow: "Intermediate · Undergraduate", title: <>Learn from <em>mentors</em>, not just lecturers.</>, text: "Six Intermediate groups and five UG programmes, taught by faculty who care about outcomes." },
   { label: "Campus", img: "realLibrary", pos: "60% 50%", eyebrow: "Library · Labs · Auditorium", title: <>A campus built for <em>curiosity</em>.</>, text: "Well-stocked library, modern laboratories, a green solar-powered campus and spaces to grow." },
   { label: "Life", img: "realNccParade", pos: "50% 35%", eyebrow: "NCC · NSS · Sports · Culture", title: <>Find your <em>stage</em>. Own it.</>, text: "From parade grounds to cultural fests, student life at S.D.G.S builds character and confidence." },
@@ -90,7 +91,7 @@ export function HeroSlider() {
                 <div className="collage">
                   {s.collage.map((k, t) => <div className="tile" key={k}><Img k={k} w={t === 0 ? 1400 : 900} eager={n === 0} alt={t === 0 ? "S.D.G.S College campus, Hindupur" : ""} style={{ objectPosition: s.pos[t] }} /></div>)}
                 </div>
-              ) : <Img k={s.img} w={2000} alt="" style={{ objectPosition: s.pos }} />}
+              ) : <Img k={s.img} w={2000} alt={s.alt || ""} eager={n === 0} style={{ objectPosition: s.pos }} />}
             </div>
             <div className="slide-copy" style={drift ? { transform: `translateY(${drift * 0.18}px)`, opacity: 1 - drift / 900 } : undefined}>
               <span className="eyebrow">{s.eyebrow}</span>
@@ -106,7 +107,7 @@ export function HeroSlider() {
           <div className="hero-dots">
             {SLIDES.map((s, n) => (
               <button key={n + "-" + (n === i ? tick : "")} className={"hero-dot" + (n === i ? " on" : "")} aria-label={"Show slide " + (n + 1) + ": " + s.label}
-                onClick={() => go(n, 15 + n * 17, 90)}>
+                onClick={() => go(n, 12 + n * 13, 90)}>
                 0{n + 1} · {s.label}<i><b style={!ready ? { animationPlayState: "paused" } : undefined}></b></i>
               </button>
             ))}
@@ -227,9 +228,9 @@ const REC = {
   ug: {
     bio: ["B.Sc. (Hons) Botany", "or B.Sc. (Hons) Zoology", "A four-year honours degree in life sciences with lab-intensive learning and field work.", ["B.Sc. Zoology"]],
     math: ["B.Sc. (Hons) Mathematics", "Four-year honours degree", "Deep mathematics for careers in research, teaching, data and finance.", ["B.Sc. Computer Science"]],
-    biz: ["B.Com General", "or B.Com Computer Applications", "Accounting, taxation and business with an optional computing edge.", ["BBA"]],
+    biz: ["B.Com Computer Applications", "Bachelor of Commerce", "Accounting, taxation and business combined with computer applications.", ["BBA"]],
     tech: ["B.C.A. (Honours)", "Bachelor of Computer Applications", "Industry-ready computing: programming, databases, web and projects.", ["B.Sc. Computer Science"]],
-    soc: ["B.A. (Hons) Political Science", "or B.A. (Hons) Economics", "Policy, governance and economic thinking for public life, law and research.", ["B.A. Economics"]],
+    soc: ["B.A. (Hons) Economics", "Bachelor of Arts", "Economic thinking, policy and society for public life, law and research.", ["B.Com Computer Applications"]],
     lead: ["B.B.A. (Honours)", "Bachelor of Business Administration", "Management, marketing, finance and HR for future entrepreneurs and leaders.", ["B.Com"]]
   }
 };

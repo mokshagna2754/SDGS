@@ -17,11 +17,11 @@ export function DeptCard({ d, showProgramme }) {
 }
 
 export default function Departments() {
-  const streams = ["Science", "Computing", "Commerce", "Management", "Arts"];
+  const streams = ["Science", "Computing", "Commerce", "Management", "Arts", "Languages"];
   return (
     <>
       <PageHero title={<>Nine departments. <em>Endless</em> paths.</>} img="lab" ghost="09" crumbs={[{ t: "Departments" }]}
-        lead="S.D.G.S College Hindupur has nine academic departments across science, computing, commerce, management and arts. Each department has its own vision, faculty, labs and academic calendar." />
+        lead="S.D.G.S College Hindupur has nine academic departments across science, computing, commerce, management, arts and languages. Each department has its own vision, faculty, labs and academic calendar." />
       <section className="section">
         <div className="frame">
           <div className="sec-head">
@@ -38,7 +38,7 @@ export default function Departments() {
       </section>
       <section className="section-sm ivory">
         <div className="frame band-row">
-          <p className="lead" data-reveal>Intermediate groups (MPC, BiPC, MBiPC, CEC, MEC, HEC) are taught by the same departments.</p>
+          <p className="lead" data-reveal>Explore every Intermediate and undergraduate programme offered at the college.</p>
           <Link className="btn" to="/academics#programmes" data-reveal>See all programmes<Icon name="arrow" /></Link>
         </div>
       </section>

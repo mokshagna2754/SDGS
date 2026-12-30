@@ -29,7 +29,6 @@ const SOURCES = {
   "zoology-year-1": "Zoology Major (1)-4-18.pdf", "zoology-year-2": "Zoology Major (1)-19-39.pdf", "zoology-year-3": "Zoology Major (1)-40-77.pdf",
   "computer-science-year-1": "Computer Science Major(syllubus)-3-20.pdf", "computer-science-year-2": "Computer Science Major(syllubus)-21-57.pdf", "computer-science-year-3": "Computer Science Major(syllubus)-58-80.pdf",
   "economics-year-1": "Economics Major-3-10.pdf", "economics-year-2": "Economics Major-11-22.pdf", "economics-year-3": "Economics Major-23-34.pdf",
-  "political-science-year-1": "Political Science Major-3-10.pdf", "political-science-year-2": "Political Science Major-11-22.pdf", "political-science-year-3": "Political Science Major-23-32.pdf",
   "bca-year-1": "B.C.A. Computer Applications Major-3-33.pdf", "bca-year-2": "B.C.A. Computer Applications Major-34-57.pdf", "bca-year-3": "B.C.A. Computer Applications Major-58-81.pdf",
   "bba-year-1": "B.B.A. General Major-3-10.pdf", "bba-year-2": "B.B.A. General Major-11-22.pdf", "bba-year-3": "B.B.A. General Major-23-32.pdf",
   "general-english": "General English.pdf", "general-telugu": "General Telugu.pdf", "general-hindi": "General Hindi sem1.pdf"

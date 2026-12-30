@@ -25,7 +25,7 @@ const MGMT = [
   { name: "Revur Chandra Mohan", q: "B.A", role: "President", photo: "mgmt-chandra-mohan" },
   { name: "Dasa V. Suresh", q: "M.Com", role: "Vice President", photo: "mgmt-suresh" },
   { name: "Dasa Gangadhar", q: "M.Com", role: "Joint Secretary", photo: "mgmt-gangadhar" },
-  { name: "K. S. Nanda Kishore", q: "", role: "Treasurer", photo: "mgmt-nanda-kishore" }
+  { name: "Ramesh Babu", q: "", role: "Treasurer", photo: null } // photo to be provided by the college
 ];
 
 const MOMENTS = [
@@ -127,7 +127,7 @@ export default function AboutStory() {
           </div>
           <div className="prose">
             <p className="lead" data-reveal>S.D.G.S. College was started in 1965 in Hindupur thanks to a large donation by Sri Dasa N. Govindaiah Setty and 60 other local businessmen.</p>
-            <p data-reveal>Local leaders helped get the college affiliated with S. V. University, and it was officially inaugurated on December 21, 1965, by Sri V. V. Giri, the Governor of Mysore. To give the college its own home, the management bought 22 acres of land in Naneppanagar, and the government added another 7½ acres next to it. Chief Minister Sri Kasu Brahmananda Reddy laid the foundation stone for the new site in September 1966.</p>
+            <p data-reveal>Local leaders helped get the college affiliated with S. K. University, and it was officially inaugurated on December 21, 1965, by Sri V. V. Giri, the Governor of Mysore. To give the college its own home, the management bought 22 acres of land in Naneppanagar, and the government added another 7½ acres next to it. Chief Minister Sri Kasu Brahmananda Reddy laid the foundation stone for the new site in September 1966.</p>
             <p data-reveal>The college began offering science courses right away and expanded to include English medium classes and a B.Com. programme in the 1970s. Even though the founder sadly passed away in 1981, his son and other leaders continued his work. With help from public donations and the University Grants Commission, a new building opened in 1982. By 1985, the college added advanced Computer Science, M.B.A. courses and an Open University study centre.</p>
             <p data-reveal>Today, the campus covers 30 acres on the Hindupur-Lepakshi Road and stands as the oldest and largest aided college in the area, successfully serving generations of students under the guidance of dedicated leaders and its long-serving first principal, Sri K. Subramanyam.</p>
           </div>
@@ -146,7 +146,7 @@ export default function AboutStory() {
           <div className="people people-5" data-stagger="0.06">
             {MGMT.map((m) => (
               <article className="person" key={m.name}>
-                <div className="ph"><Img k={"/assets/photos/refined/" + m.photo + ".webp"} alt={m.name + ", " + m.role} /></div>
+                <div className="ph">{m.photo ? <Img k={"/assets/photos/refined/" + m.photo + ".webp"} alt={m.name + ", " + m.role} /> : <span className="mono" aria-hidden="true">{m.name.split(" ").map((w) => w[0]).join("")}</span>}</div>
                 <div className="meta"><b>{m.name}{m.q && <small> {m.q}</small>}</b><span>{m.role}</span></div>
               </article>
             ))}
@@ -158,7 +158,7 @@ export default function AboutStory() {
       <section className="section ivory" id="principal-profile" aria-labelledby="pr-h">
         <div className="frame quote-wrap">
           <div className="portrait" data-reveal="scale">
-            <img className="ph" src="/assets/logo-sm.png" alt="" />
+            <Img className="photo" k="principal" alt="Dr. B. Polaiah, Principal of S.D.G.S College Hindupur" />
             <div className="cap"><b>Dr. B. Polaiah</b>Principal, M.Sc., Ph.D.</div>
           </div>
           <div className="prose">

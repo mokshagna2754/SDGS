@@ -104,20 +104,6 @@ export const SYLLABUS = [
     ]
   },
   {
-    id: "political-science", subject: "Political Science", group: "ba", dept: "political-science",
-    docs: [
-      doc("political-science-year-1", "Year 1", [
-        sem("I", ["1", "Introduction to Political Science"], ["2", "Concepts and Ideologies of Political Science"]),
-        sem("II", ["3", "Political Institutions"], ["4", "Indian Constitution"])]),
-      doc("political-science-year-2", "Year 2", [
-        sem("III", ["5", "Western Political Thought"], ["6", "Ancient and Medieval Indian Political Thought"], ["7", "Indian Government"]),
-        sem("IV", ["8", "Modern Indian Political Thought"], ["9", "Indian Federal System"], ["10", "Theory of International Relations"])]),
-      doc("political-science-year-3", "Year 3", [
-        sem("V", ["11", "Dynamics of Indian Political System"], ["12A", "India's Foreign Policy"], ["12B", "Principles of Public Administration"],
-          ["13A", "International Organisations and Global Issues"], ["13B", "E-Governance"])])
-    ]
-  },
-  {
     id: "bca", subject: "Computer Applications", group: "bca", dept: "bca",
     docs: [
       doc("bca-year-1", "Year 1", [
@@ -146,7 +132,7 @@ export const SYLLABUS = [
     ]
   },
   {
-    id: "english", subject: "General English", group: "lang",
+    id: "english", subject: "General English", group: "lang", dept: "languages",
     docs: [
       doc("general-english", "Semesters I–III", [
         sem("I", ["1", "English Bridge I: Life Skills"]),
@@ -155,7 +141,7 @@ export const SYLLABUS = [
     ]
   },
   {
-    id: "telugu", subject: "General Telugu", group: "lang", lang: "te",
+    id: "telugu", subject: "General Telugu", group: "lang", dept: "languages", lang: "te",
     docs: [
       doc("general-telugu", "Semesters I–III", [
         sem("I", ["1", "సాహితీ వసంతం"]),
@@ -164,7 +150,7 @@ export const SYLLABUS = [
     ]
   },
   {
-    id: "hindi", subject: "General Hindi", group: "lang",
+    id: "hindi", subject: "General Hindi", group: "lang", dept: "languages",
     docs: [
       doc("general-hindi", "Semesters I–III", [
         sem("I", ["1", "Prose, Short Stories and Grammar"]),
